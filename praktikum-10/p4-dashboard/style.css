@@ -1,0 +1,112 @@
+  body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #333;
+  }
+
+  .navbar {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .navbar-brand {
+    font-size: 21px;
+    letter-spacing: 0.5px;
+  }
+
+  main h1 {
+    color: #263445;
+    font-weight: bold;
+  }
+
+  .card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-body {
+    padding: 24px;
+  }
+
+  .card h2 {
+    color: #263445;
+    font-weight: bold;
+  }
+
+  .form-control,
+  .form-select {
+    border-radius: 7px;
+    padding: 10px;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+  }
+
+  .table {
+    vertical-align: middle;
+    margin-bottom: 0;
+  }
+
+  .table thead th {
+    background-color: #eaf1f8;
+    color: #263445;
+    text-align: center;
+    padding: 13px;
+  }
+
+  .table tbody td {
+    text-align: center;
+    padding: 13px;
+  }
+
+  .table tbody tr:hover {
+    background-color: #f0f6ff;
+  }
+
+  .badge {
+    padding: 7px 10px;
+    border-radius: 5px;
+  }
+
+  .btn {
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .modal-content {
+    border: none;
+    border-radius: 12px;
+  }
+
+  .modal-header {
+    background-color: #0d6efd;
+    color: white;
+  }
+
+  .modal-header .btn-close {
+    filter: brightness(0) invert(1);
+  }
+
+  .modal-body {
+    padding: 22px;
+  }
+
+  @media (max-width: 768px) {
+    main h1 {
+      font-size: 23px;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .table {
+      font-size: 13px;
+    }}

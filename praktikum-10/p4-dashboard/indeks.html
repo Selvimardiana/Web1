@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praktikum 10</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384
+sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg bg-primary sticky-top" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">SIAKAD Mini</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs target="#navAdmin"aria-controls="navAdmin" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navAdmin">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <button type="button" class="btn btn-outline-light btn-sm position-relative my-2 my-lg-0">
+              Notifikasi
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                3 <span class="visually-hidden">notifikasi belum dibaca</span>
+              </span>
+            </button>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs toggle="dropdown"
+              aria-expanded="false">Admin Prodi</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">Profil</a></li>
+              <li><a class="dropdown-item" href="#">Pengaturan</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="small text-body-secondary mb-4">
+      Semester Ganjil 2026/2027
+    </p>
+
+    <section class="card shadow-sm border-0">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h5 mb-1">Mahasiswa Terbaru</h2>
+            <p class="small text-body-secondary mb-0">
+              Daftar mahasiswa yang terdaftar
+            </p>
+          </div>
+
+          <span class="badge text-bg-primary">5 Mahasiswa</span>
+        </div>
+
+        <div class="row g-2 mb-4">
+
+          <div class="col-md-7">
+            <input type="search" id="cariMahasiswa" class="form-control"
+              placeholder="Cari berdasarkan NIM atau Nama...">
+          </div>
+
+          <div class="col-md-5">
+            <select id="filterStatus" class="form-select">
+              <option value="semua">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="cuti">Cuti</option>
+              <option value="non-aktif">Non-aktif</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th>No</th>
+                <th>NIM</th>
+                <th>Nama Mahasiswa</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="dataMahasiswa">
+
+              <tr class="data-mahasiswa" data-nim="2410010123" data-nama="Rahmat Hidayat" data-status="aktif"
+                data-prodi="Teknik Informatika" data-semester="3">
+                <td>1</td>
+                <td>2410010123</td>
+                <td>Rahmat Hidayat</td>
+                <td><span class="badge text-bg-success">Aktif</span></td>
+                <td><button class="btn btn-outline-primary btn-sm tombol-detail" data-bs-toggle="modal"
+                    data-bs-target="#modalDetail">Detail</button></td>
+              </tr>
+
+              <tr class="data-mahasiswa" data-nim="2410010124" data-nama="Siti Aminah" data-status="cuti"
+                data-prodi="Teknik Informatika" data-semester="3">
+                <td>2</td>
+                <td>2410010124</td>
+                <td>Siti Aminah</td>
+                <td><span class="badge text-bg-warning">Cuti</span></td>
+                <td><button class="btn btn-outline-primary btn-sm tombol-detail" data-bs-toggle="modal"
+                    data-bs-target="#modalDetail">Detail</button></td>
+              </tr>
+
+              <tr class="data-mahasiswa" data-nim="2410010125" data-nama="Budi Santoso" data-status="non-aktif"
+                data-prodi="Teknik Informatika" data-semester="3">
+                <td>3</td>
+                <td>2410010125</td>
+                <td>Budi Santoso</td>
+                <td><span class="badge text-bg-secondary">Non-aktif</span></td>
+                <td><button class="btn btn-outline-primary btn-sm tombol-detail" data-bs-toggle="modal"
+                    data-bs-target="#modalDetail">Detail</button></td>
+              </tr>
+
+              <tr class="data-mahasiswa" data-nim="2410010126" data-nama="Dewi Lestari" data-status="aktif"
+                data-prodi="Teknik Informatika" data-semester="3">
+                <td>4</td>
+                <td>2410010126</td>
+                <td>Dewi Lestari</td>
+                <td><span class="badge text-bg-success">Aktif</span></td>
+                <td><button class="btn btn-outline-primary btn-sm tombol-detail" data-bs-toggle="modal"
+                    data-bs-target="#modalDetail">Detail</button></td>
+              </tr>
+
+              <tr class="data-mahasiswa" data-nim="2410010127" data-nama="Andi Wijaya" data-status="aktif"
+                data-prodi="Teknik Informatika" data-semester="3">
+                <td>5</td>
+                <td>2410010127</td>
+                <td>Andi Wijaya</td>
+                <td><span class="badge text-bg-success">Aktif</span></td>
+                <td><button class="btn btn-outline-primary btn-sm tombol-detail" data-bs-toggle="modal"
+                    data-bs-target="#modalDetail">Detail</button></td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <p id="pesanKosong" class="text-center text-body-secondary d-none py-3">
+            Data mahasiswa tidak ditemukan.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="judulModal" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="judulModal">
+            Detail Mahasiswa
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+
+        <div class="modal-body">
+          <p><strong>NIM:</strong> <span id="detailNim"></span></p>
+          <p><strong>Nama:</strong> <span id="detailNama"></span></p>
+          <p><strong>Program Studi:</strong> <span id="detailProdi"></span></p>
+          <p><strong>Semester:</strong> <span id="detailSemester"></span></p>
+          <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+            Tutup
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    // FITUR PENCARIAN DAN FILTER
+    const pencarian = document.getElementById("cariMahasiswa");
+    const filter = document.getElementById("filterStatus");
+    const barisMahasiswa = document.querySelectorAll(".data-mahasiswa");
+    const pesanKosong = document.getElementById("pesanKosong");
+
+    function tampilkanMahasiswa() {
+
+      const kataKunci = pencarian.value.toLowerCase();
+      const statusDipilih = filter.value;
+
+      let jumlahTampil = 0;
+
+      barisMahasiswa.forEach(function (baris) {
+
+        const nim = baris.dataset.nim.toLowerCase();
+        const nama = baris.dataset.nama.toLowerCase();
+        const status = baris.dataset.status;
+
+        const cocokPencarian =
+          nim.includes(kataKunci) || nama.includes(kataKunci);
+
+        const cocokStatus =
+          statusDipilih === "semua" || status === statusDipilih;
+
+        if (cocokPencarian && cocokStatus) {
+          baris.style.display = "";
+          jumlahTampil++;
+        } else {
+          baris.style.display = "none";
+        }
+
+      });
+
+      pesanKosong.classList.toggle("d-none", jumlahTampil !== 0);
+    }
+
+    pencarian.addEventListener("input", tampilkanMahasiswa);
+    filter.addEventListener("change", tampilkanMahasiswa);
+
+    document.querySelectorAll(".tombol-detail").forEach(function (tombol) {
+
+      tombol.addEventListener("click", function () {
+
+        const baris = tombol.closest(".data-mahasiswa");
+
+        document.getElementById("detailNim").textContent = baris.dataset.nim;
+
+        document.getElementById("detailNama").textContent = baris.dataset.nama;
+
+        document.getElementById("detailProdi").textContent = baris.dataset.prodi;
+
+        document.getElementById("detailSemester").textContent = baris.dataset.semester;
+
+        document.getElementById("detailStatus").textContent = baris.dataset.status;
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384
+FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>
